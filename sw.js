@@ -1,5 +1,5 @@
 /* Rasa Beauty: halaman selalu diambil dari internet dulu. Kalau dalam 3 detik belum datang, dipakai simpanan di perangkat. */
-const CACHE = 'rasa-2cb450a8e3', ISI = ['./', 'manifest.json', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'rasa-c43c8bfb98', ISI = ['./', 'manifest.json', 'favicon.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(ISI.map(u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u); return c.put(u, r); }))))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('rasa-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
